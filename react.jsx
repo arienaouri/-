@@ -21,11 +21,10 @@ function ProductCard({ title, price, discount = 0, isOnSale }) {
       <h2>
         {title} {isOnSale && <span className="sale-badge">(במבצע!)</span>}
       </h2>
-    
-      {/* עיצוב מותנה: אם המוצר במבצע, המחיר יהיה אדום */}
+
       <p className={isOnSale ? "sale-badge" : ""}>
-             מחיר: {price} ₪
-        </p>
+        מחיר: {price} ₪
+      </p>
 
       {discount > 0 && <p>מחיר לאחר הנחה: {finalPrice} ₪</p>}
 
@@ -40,45 +39,71 @@ function ProductCard({ title, price, discount = 0, isOnSale }) {
   );
 }
 
-
-
 export function MakeProduct() {
-   const [prudoct , setprudouct ]=useState([]);
-   const [loading , isloding ]=useState(true);
-   
-    useEffect(()=>{
-        setTimeout(() => {
-            const productdata=[
-            { id: 101, title: "אוזניות אלחוטיות", price: 200, discount: 20, isOnSale: true },
-            { id: 102, title: "מקלדת מכנית", price: 450, discount: 0, isOnSale: false },
-            { id: 103, title: "עכבר גיימינג", price: 150, discount: 10, isOnSale: true }
-            ];
-            setprudouct(productdata)
-            isloding(false)
+  const [prudoct, setprudouct] = useState([]);
+  const [loading, isloding] = useState(true);
+  const [onSAle, isONsalse] = useState(false);
+  const [inputbutton, setinput] = useState("");
 
-        }, 2000);
+  useEffect(() => {
+    setTimeout(() => {
+      const productdata = [
+        { id: 101, title: "אוזניות אלחוטיות", price: 200, discount: 20, isOnSale: true },
+        { id: 102, title: "מקלדת מכנית", price: 450, discount: 0, isOnSale: false },
+        { id: 103, title: "עכבר גיימינג", price: 150, discount: 10, isOnSale: true }
+      ];
+      setprudouct(productdata);
+      isloding(false);
+    }, 2000);
+  }, []);
 
-    },[])
-    
-    if (loading){ 
+  if (loading) {
     return (
-        <div><h1>the item is loading</h1> </div>
-        
-    )}
-    return (
-    <section className="store-container">
-      {prudoct.map((item) => (
-        <ProductCard
-          key={item.id}
-          title={item.title}
-          price={item.price}
-          discount={item.discount}
-          isOnSale={item.isOnSale}
-        />
-      ))}
-    </section>
+      <div>
+        <h1>the item is loading</h1>
+      </div>
+    );
+  }
+
+  const filteritem = prudoct.filter((item) => {
+    const matchsearch = item.title.toLowerCase().includes(inputbutton.toLowerCase());
+    return matchsearch;
+  });
+
+  let filetrfilter;
+  if (onSAle) {
+    filetrfilter = filteritem.filter((item) => item.isOnSale);
+  } else {
+    filetrfilter = filteritem;
+  }
+
+  return (
+    <div>
+      <input
+        type="text"
+        placeholder="חפש מוצר"
+        value={inputbutton}
+        onChange={(e) => setinput(e.target.value)}
+      />
+
+      {/* 3. תיקון: הוספת טקסט בתוך הכפתור */}
+      <button onClick={() => isONsalse(!onSAle)}>
+        {onSAle ? "הצג את כל המוצרים" : "הצג מוצרים במבצע בלבד"}
+      </button>
+
+      <section className="store-container">
+        {filetrfilter.map((item) => (
+          <ProductCard
+            key={item.id}
+            title={item.title}
+            price={item.price}
+            discount={item.discount}
+            isOnSale={item.isOnSale}
+          />
+        ))}
+      </section>
+    </div>
   );
 }
-
 
 export default MakeProduct;
